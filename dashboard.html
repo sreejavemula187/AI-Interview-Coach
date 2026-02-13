@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - AI Interview Coach</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- LEFT PROFILE PANEL -->
+    <div class="left-panel">
+        <div class="profile-circle" onclick="toggleProfile()">👤</div>
+
+        <div class="profile-menu" id="profileMenu">
+            <p><b>Name:</b> <span id="name">User</span></p>
+            <p><b>Email:</b> <span id="email">user@email.com</span></p>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+
+        <!-- TOP BAR -->
+        <div class="dashboard-top">
+            <div class="welcome-text">
+                <h2>Welcome back 👋</h2>
+                <p>Prepare smarter for your next interview</p>
+            </div>
+
+            <div class="top-right-bar">
+                <span class="top-icon">🔔</span>
+                <span class="top-icon">⚙️</span>
+                <span class="top-user">
+                    Hi, <span id="topUserName">User</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- JOB ROLE SELECTION -->
+        <h3 class="section-title">Choose Job Role</h3>
+
+        <div class="role-grid">
+            <div class="role-card" onclick="selectRole('Software Engineer')">
+                💻
+                <p>Software Engineer</p>
+            </div>
+            <div class="role-card" onclick="selectRole('Frontend Developer')">
+                🎨
+                <p>Frontend Developer</p>
+            </div>
+            <div class="role-card" onclick="selectRole('Backend Developer')">
+                ⚙️
+                <p>Backend Developer</p>
+            </div>
+            <div class="role-card" onclick="selectRole('Data Analyst')">
+                📊
+                <p>Data Analyst</p>
+            </div>
+        </div>
+
+        <p class="selected-role" id="selectedRole"></p>
+
+        <button class="start-btn" onclick="startInterview()">
+            🚀 Start AI Interview
+        </button>
+
+        <!-- STATS GRID (2x2) -->
+        <h3 class="section-title">Your Progress</h3>
+
+        <div class="stats-grid">
+
+            <div class="info-box">
+                <h3>Score</h3>
+                <p>0 / 100</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Performance</h3>
+                <p>Beginner</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Next Suggested Action</h3>
+                <ul>
+                    <li>🎯 Take a mock interview</li>
+                    <li>📄 Upload resume</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>Recent Activity</h3>
+                <ul>
+                    <li>✅ Account created</li>
+                    <li>🧠 Job role selected</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- RESUME UPLOAD (WIDE) -->
+        <div class="resume-wide">
+            <h3>Upload Resume</h3>
+            <p>
+                Upload your resume to receive AI-generated interview
+                questions tailored to your selected role.
+            </p>
+
+            <div class="resume-actions">
+                <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+                <button onclick="uploadResume()">Upload Resume</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+/* PROFILE TOGGLE */
+function toggleProfile() {
+    const menu = document.getElementById("profileMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+/* LOGOUT */
+function logout() {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+
+/* LOAD USER */
+const user = JSON.parse(localStorage.getItem("user"));
+if (user) {
+    document.getElementById("name").innerText =
+        user.firstName + " " + user.lastName;
+    document.getElementById("email").innerText = user.email;
+    document.getElementById("topUserName").innerText = user.firstName;
+}
+
+/* JOB ROLE */
+let selectedJobRole = "";
+
+function selectRole(role) {
+    selectedJobRole = role;
+    localStorage.setItem("jobRole", role);
+    document.getElementById("selectedRole").innerText =
+        "Selected Role: " + role;
+}
+
+/* START INTERVIEW */
+function startInterview() {
+    if (!selectedJobRole) {
+        alert("Please select a job role first");
+        return;
+    }
+    alert("AI Interview for " + selectedJobRole + " will start soon!");
+}
+
+/* RESUME UPLOAD */
+function uploadResume() {
+    const file = document.getElementById("resumeFile").files[0];
+    if (!file) {
+        alert("Please select a resume file first");
+        return;
+    }
+    alert("Resume selected: " + file.name);
+}
+</script>
+
+</body>
+</html>

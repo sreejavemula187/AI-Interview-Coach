@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - AI Interview Coach</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">AI Interview Coach</div>
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="about.html">About</a>
+    </div>
+</div>
+
+<div class="center-container">
+    <div class="card">
+        <h2>Login</h2>
+
+        <!-- IMPORTANT ID -->
+        <input 
+            type="email" 
+            id="loginEmail" 
+            placeholder="Email"
+        >
+
+        <div class="password-box">
+            <input 
+                type="password" 
+                id="loginPassword" 
+                placeholder="Password"
+            >
+            <span onclick="togglePassword('loginPassword')">👁</span>
+        </div>
+
+        <!-- IMPORTANT: type="button" -->
+        <button type="button" onclick="login()">Login</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
